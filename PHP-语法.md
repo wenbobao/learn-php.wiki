@@ -77,3 +77,76 @@ $buer = true;
 $bool = false;
 ?>
 ```
+
+## 字符串
+
+## 浮点型
+
+```
+<?php
+//声明变量fudian的值为12121.3132
+$fudian = 12121.3132;
+echo $fudian;
+//声明变量$fl 的值为0.8873
+$fl = 0.8873;
+var_dump($fl);
+?>
+```
+
+`var_dump()` 是一个函数。向括号()中间插入变量。这个函数，会打印出来数据类型
+
+
+## NULL 类型
+
+以下3种情况会产生null类型：
+
+* 通过变量赋值明确指定为变量的值为NULL
+* 一个变量没有给任何值
+* 使用函数unset()将变量销毁掉
+
+```
+<?php
+//声明变量为null
+$n = null;
+var_dump($n);
+
+//var_dump显示输出变量$meiyou，看看结果是什么？
+var_dump($meiyou);
+
+//声明一个变量$iphone的值为字符串的手机
+$iphone = '手机';
+//unset销毁掉一个变量
+unset($iphone);
+var_dump($iphone);
+?>
+```
+
+`empty()`可以向括号中间传入一个变量。这个变量的值如果为false或者为null的话，返回true。
+
+```
+<?php
+
+ $apple = null;
+ if(empty($apple)){
+     echo '执行了真区间，凤姐，我爱你';
+ }else{
+    echo '执行了假区间，你想凤姐了';
+ }
+?>
+```
+
+`isset()`可以向括号中间传入一个或者多个变量，变量与变量间用逗号分开。只要有一个变量为null，则返回false。否则，则返回true。
+
+```
+<?php
+$one = 10;
+$two = false;
+$three = 0;
+$four = null;
+
+$result = isset($one , $two , $three , $four);
+//执行看看结果，是不是
+var_dump($result);
+
+?>
+```
