@@ -1,4 +1,24 @@
 # 数据类型
+PHP由以下几种数据类型：
+* 字符串
+* 整数
+* 浮点数
+* 逻辑
+* 数组
+* 对象
+* NULL
+
+## 字符串
+
+```
+<?php 
+$x = "Hello world!";
+echo $x;
+echo "<br>"; 
+$x = 'Hello world!';
+echo $x;
+?>
+```
 
 ## 整型
 
@@ -19,6 +39,24 @@ echo $shiliu;
 ?>
 ```
 
+## 浮点型
+
+浮点数是有小数点或指数形式的数字。
+
+```
+<?php 
+$x = 10.365;
+var_dump($x);
+echo "<br>"; 
+$x = 2.4e3;
+var_dump($x);
+echo "<br>"; 
+$x = 8E-5;
+var_dump($x);
+?>
+```
+`var_dump()` 是一个函数。向括号()中间插入变量。这个函数，会打印出来数据类型和值
+
 ## 布尔类型
 
 ```
@@ -29,26 +67,42 @@ $buer = true;
 $bool = false;
 ?>
 ```
+## 数组
 
-## 字符串
-
-## 浮点型
+数组在一个变量中存储多个值
 
 ```
-<?php
-//声明变量fudian的值为12121.3132
-$fudian = 12121.3132;
-echo $fudian;
-//声明变量$fl 的值为0.8873
-$fl = 0.8873;
-var_dump($fl);
+<?php 
+$cars=array("Volvo","BMW","SAAB");
+var_dump($cars);
 ?>
 ```
 
-`var_dump()` 是一个函数。向括号()中间插入变量。这个函数，会打印出来数据类型
+## 对象
 
+对象是存储数据和有关如何处理数据的信息的数据类型。
+在 PHP 中，必须明确地声明对象。
+首先我们必须声明对象的类。对此，我们使用 class 关键词。类是包含属性和方法的结构。
+然后我们在对象类中定义数据类型，然后在该类的实例中使用此数据类型：
+
+```
+<?php
+class Car
+{
+  var $color;
+  function Car($color="green") {
+    $this->color = $color;
+  }
+  function what_color() {
+    return $this->color;
+  }
+}
+?>
+```
 
 ## NULL 类型
+
+特殊的 NULL 值表示变量无值。NULL 是数据类型 NULL 唯一可能的值。
 
 以下3种情况会产生null类型：
 
